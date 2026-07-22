@@ -1,0 +1,208 @@
+:root {
+  color-scheme: light dark;
+  --border: #d8d8d8;
+  --muted: #666;
+  --bg: #fff;
+  --fg: #1a1a1a;
+  --accent: #2f5fb3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --border: #333;
+    --muted: #999;
+    --bg: #14161a;
+    --fg: #eee;
+    --accent: #7aa2ff;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.new-draft-link {
+  background: var(--accent);
+  color: white;
+  padding: 8px 14px;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+main {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 24px 28px 64px;
+}
+
+h1 {
+  font-size: 1.4rem;
+  margin-bottom: 4px;
+}
+
+.subhead {
+  color: var(--muted);
+  margin-bottom: 20px;
+  font-size: 0.9rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+
+.badge-drafted {
+  color: #8a6d00;
+  border-color: #d1a500;
+}
+.badge-submitted {
+  color: #1f6f2b;
+  border-color: #2f9e42;
+}
+.badge-interviewing {
+  color: #1c5fa8;
+  border-color: #2f7fd0;
+}
+.badge-rejected,
+.badge-ghosted {
+  color: #a13a3a;
+  border-color: #c95a5a;
+}
+.badge-offer {
+  color: #6a1fa8;
+  border-color: #8f3fd0;
+}
+
+.mode-auto {
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+.mode-assisted {
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.file-links a {
+  color: var(--accent);
+  margin-right: 10px;
+  font-size: 0.85rem;
+  text-decoration: none;
+}
+.file-links a:hover {
+  text-decoration: underline;
+}
+
+form.status-form {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+select,
+input[type="text"],
+input[type="url"],
+textarea {
+  font-family: inherit;
+  font-size: 0.9rem;
+  padding: 6px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+textarea {
+  width: 100%;
+  min-height: 160px;
+  resize: vertical;
+}
+
+button {
+  font-family: inherit;
+  font-size: 0.85rem;
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--accent);
+}
+
+.field {
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field label {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.empty-state {
+  color: var(--muted);
+  padding: 32px 0;
+  text-align: center;
+}
+
+.notes-cell {
+  max-width: 220px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}

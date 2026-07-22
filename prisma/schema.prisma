@@ -16,8 +16,9 @@ model Application {
   source             String // greenhouse | lever | ashby | linkedin | indeed | glassdoor | internshala | unstop | wellfound | company-site
   jobUrl             String?
   mode               String // auto | assisted
-  status             String    @default("drafted") // drafted -> submitted -> interviewing -> rejected -> ghosted -> offer
-  fitScore           Int?
+  status             String    @default("drafted") // sourced -> drafted -> submitted -> interviewing -> rejected -> ghosted -> offer
+  fitScore           Int? // 0-100, keyword-overlap score against profile.json set by the sourcing pipeline
+  jobDescription      String? // full listing text captured at sourcing time, reused when generating the draft
   resumeVersion      String? // filename/id of the tailored resume sent
   coverLetterVersion String?
   appliedAt          DateTime?

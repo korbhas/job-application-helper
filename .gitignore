@@ -4,4 +4,11 @@ dist/
 .env.local
 prisma/dev.db
 prisma/dev.db-journal
+prisma/dev.db-wal
+prisma/dev.db-shm
 *.log
+output/
+test-results/
+playwright-report/
+.next/
+next-env.d.ts

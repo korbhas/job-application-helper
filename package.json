@@ -5,7 +5,12 @@
   "main": "index.js",
   "scripts": {
     "check": "tsx src/check-setup.ts",
-    "prisma:studio": "prisma studio"
+    "prisma:studio": "prisma studio",
+    "render-resume": "tsx src/render/render-resume.ts",
+    "apply": "tsx src/apply.ts",
+    "tailor": "tsx src/tailor-cli.ts",
+    "dashboard": "npm --prefix web run dev",
+    "dashboard:install": "npm --prefix web install"
   },
   "keywords": [],
   "author": "",
@@ -18,6 +23,8 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "@prisma/client": "^6.19.3"
+    "@prisma/client": "^6.19.3",
+    "playwright": "^1.61.1",
+    "zod": "^4.4.3"
   }
 }
