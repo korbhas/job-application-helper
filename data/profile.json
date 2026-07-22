@@ -1,0 +1,76 @@
+{
+  "name": "Bhaskar Jyoti Hazarika",
+  "email": "bhaskarjhaz200@gmail.com",
+  "phone": "+91 7896971624",
+  "links": {
+    "linkedin": "",
+    "github": ""
+  },
+  "location": {
+    "city": "Tezpur",
+    "state": "Assam",
+    "country": "India",
+    "openToRemote": true
+  },
+  "education": [
+    {
+      "institution": "Tezpur University",
+      "location": "Tezpur, Assam",
+      "degree": "B.Tech, Computer Science and Engineering",
+      "startDate": "2022",
+      "endDate": "2026"
+    }
+  ],
+  "targetRoles": [
+    "Junior Software Development Engineer",
+    "Graduate Software Engineer",
+    "SDE 1",
+    "Full-Stack Developer (Entry Level)"
+  ],
+  "yearsOfExperience": 0,
+  "projects": [
+    {
+      "name": "tueccos.com",
+      "tagline": "E-Commerce Platform for Tezpur University Cooperative Store",
+      "dateRange": "2025 - Present",
+      "stack": ["Next.js (App Router)", "TypeScript", "PostgreSQL", "Prisma", "Razorpay", "Vercel"],
+      "bullets": [
+        "Designed and deployed a full-stack grocery delivery platform with a customer storefront, admin portal, and live payment processing, serving the university community.",
+        "Integrated Razorpay with webhook signature verification and built role-based access control for customers, admins, and delivery agents.",
+        "Implemented PostgreSQL full-text search (tsvector + GIN indexing) with debounced autocomplete for product discovery.",
+        "Shipped a normalized production schema managing products, orders, coupons, inventory, and delivery workflows."
+      ]
+    },
+    {
+      "name": "Schoodle",
+      "tagline": "Desktop App for Teachers and Students",
+      "dateRange": "2024",
+      "stack": ["Electron", "React", "Vite", "Tailwind CSS", "Node.js", "Express", "PostgreSQL", "JWT"],
+      "bullets": [
+        "Built a cross-platform desktop app for attendance tracking and academic record management with JWT-based authentication.",
+        "Integrated an LLM-powered chatbot (Kimi K2) to help students resolve academic doubts."
+      ]
+    },
+    {
+      "name": "yt_mp3",
+      "tagline": "CLI Audio Downloader",
+      "dateRange": "2024",
+      "stack": ["Python", "CLI Tooling", "ffmpeg"],
+      "bullets": [
+        "Built a command-line tool that extracts audio from video URLs and converts it to MP3 via an ffmpeg pipeline."
+      ]
+    }
+  ],
+  "skills": {
+    "languages": ["TypeScript", "JavaScript", "Python", "C++"],
+    "frameworksAndLibraries": ["Next.js", "React", "Electron", "Node.js", "Express", "Tailwind CSS"],
+    "databases": ["PostgreSQL", "Prisma ORM", "Supabase", "database indexing & query optimization"],
+    "toolsAndConcepts": ["Git", "Linux", "REST API design", "webhooks", "JWT authentication", "OOP", "Agile development", "CLI tooling"]
+  },
+  "certifications": [
+    {
+      "name": "Introduction to Industry 4.0 and Industrial IoT",
+      "issuer": "NPTEL, IIT Kharagpur"
+    }
+  ]
+}

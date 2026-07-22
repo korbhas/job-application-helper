@@ -1,0 +1,23 @@
+{
+  "_notes": "Starter target list for the auto-apply lane. atsPlatform/boardUrl are unverified placeholders — Phase 2 must confirm each company's actual careers page and ATS (Greenhouse/Lever/Ashby) before any auto-fill logic is pointed at them. mode='auto' = ATS-native, safe to automate. mode='assisted' = agent drafts, human submits (LinkedIn/Indeed-listed companies, or anything without a confirmed ATS).",
+  "companies": [
+    { "name": "Razorpay", "location": "India", "roleFocus": "Full-stack / Backend", "atsPlatform": null, "boardUrl": null, "mode": "assisted" },
+    { "name": "Swiggy", "location": "India", "roleFocus": "SDE 1", "atsPlatform": null, "boardUrl": null, "mode": "assisted" },
+    { "name": "CRED", "location": "India", "roleFocus": "Full-stack", "atsPlatform": null, "boardUrl": null, "mode": "assisted" },
+    { "name": "Groww", "location": "India", "roleFocus": "SDE 1", "atsPlatform": null, "boardUrl": null, "mode": "assisted" },
+    { "name": "Postman", "location": "India / Remote", "roleFocus": "Software Engineer", "atsPlatform": null, "boardUrl": null, "mode": "assisted" },
+    { "name": "Freshworks", "location": "India", "roleFocus": "Graduate Engineer", "atsPlatform": null, "boardUrl": null, "mode": "assisted" },
+    { "name": "Chargebee", "location": "India", "roleFocus": "Software Engineer", "atsPlatform": null, "boardUrl": null, "mode": "assisted" },
+    { "name": "BrowserStack", "location": "India", "roleFocus": "Software Engineer", "atsPlatform": null, "boardUrl": null, "mode": "assisted" },
+    { "name": "Zoho", "location": "India", "roleFocus": "Member Technical Staff", "atsPlatform": null, "boardUrl": null, "mode": "assisted" },
+    { "name": "Innovaccer", "location": "India", "roleFocus": "Software Engineer", "atsPlatform": null, "boardUrl": null, "mode": "assisted" },
+    { "name": "Flipkart", "location": "India", "roleFocus": "SDE 1", "atsPlatform": null, "boardUrl": null, "mode": "assisted" },
+    { "name": "Uber", "location": "India / Remote", "roleFocus": "New Grad SWE", "atsPlatform": null, "boardUrl": null, "mode": "assisted" },
+    { "name": "Stripe", "location": "Remote", "roleFocus": "New Grad SWE", "atsPlatform": null, "boardUrl": null, "mode": "assisted" },
+    { "name": "Vercel", "location": "Remote", "roleFocus": "Software Engineer", "atsPlatform": null, "boardUrl": null, "mode": "assisted" },
+    { "name": "Notion", "location": "Remote", "roleFocus": "Software Engineer", "atsPlatform": null, "boardUrl": null, "mode": "assisted" },
+    { "name": "Rippling", "location": "Remote", "roleFocus": "Software Engineer", "atsPlatform": null, "boardUrl": null, "mode": "assisted" },
+    { "name": "Ramp", "location": "Remote", "roleFocus": "Software Engineer", "atsPlatform": null, "boardUrl": null, "mode": "assisted" },
+    { "name": "Linear", "location": "Remote", "roleFocus": "Software Engineer", "atsPlatform": null, "boardUrl": null, "mode": "assisted" }
+  ]
+}

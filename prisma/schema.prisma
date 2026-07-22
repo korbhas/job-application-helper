@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+// One row per job application. This is the source of truth for
+// "did I already apply here" and for the weekly follow-up digest.
+model Application {
+  id                 Int       @id @default(autoincrement())
+  company            String
+  role               String
+  source             String // greenhouse | lever | ashby | linkedin | indeed | glassdoor | internshala | unstop | wellfound | company-site
+  jobUrl             String?
+  mode               String // auto | assisted
+  status             String    @default("drafted") // drafted -> submitted -> interviewing -> rejected -> ghosted -> offer
+  fitScore           Int?
+  resumeVersion      String? // filename/id of the tailored resume sent
+  coverLetterVersion String?
+  appliedAt          DateTime?
+  lastStatusAt       DateTime  @default(now())
+  notes              String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+
+  @@unique([company, role, jobUrl])
+}
