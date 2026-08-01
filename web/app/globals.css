@@ -100,6 +100,11 @@ th {
   border: 1px solid var(--border);
 }
 
+.badge-sourced {
+  color: var(--muted);
+  border-color: var(--muted);
+}
+
 .badge-drafted {
   color: #8a6d00;
   border-color: #d1a500;

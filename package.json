@@ -9,6 +9,8 @@
     "render-resume": "tsx src/render/render-resume.ts",
     "apply": "tsx src/apply.ts",
     "tailor": "tsx src/tailor-cli.ts",
+    "source": "tsx src/source-cli.ts",
+    "eval": "tsx --test src/evals/*.eval.ts",
     "dashboard": "npm --prefix web run dev",
     "dashboard:install": "npm --prefix web install"
   },

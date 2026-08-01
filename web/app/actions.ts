@@ -5,7 +5,7 @@ import { promisify } from "node:util";
 import path from "node:path";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { upsertApplication, updateStatus } from "@/lib/db";
+import { upsertApplication, updateStatus, attachDraft, getApplication } from "@/lib/db";
 import { listCompanies } from "@/lib/companies";
 
 const execFileAsync = promisify(execFile);
@@ -30,6 +30,18 @@ interface TailorCliResult {
  * Next.js project; shelling out to the CLI avoids cross-toolchain module
  * resolution issues and reuses the exact code path already tested end-to-end.
  */
+async function runTailorCli(company: string, role: string, jobDescription: string): Promise<TailorCliResult> {
+  const { stdout } = await execFileAsync(
+    "npx",
+    ["tsx", "src/tailor-cli.ts", "--company", company, "--role", role, "--job-description", jobDescription, "--json"],
+    { cwd: repoRoot, timeout: 120_000, maxBuffer: 10 * 1024 * 1024 }
+  );
+
+  const lastLine = stdout.trim().split("\n").pop();
+  if (!lastLine) throw new Error("Tailoring CLI produced no output.");
+  return JSON.parse(lastLine) as TailorCliResult;
+}
+
 export async function createDraftAction(formData: FormData) {
   const company = String(formData.get("company") ?? "").trim();
   const role = String(formData.get("role") ?? "").trim();
@@ -40,16 +52,7 @@ export async function createDraftAction(formData: FormData) {
     throw new Error("Company, role, job URL, and job description are all required.");
   }
 
-  const { stdout } = await execFileAsync(
-    "npx",
-    ["tsx", "src/tailor-cli.ts", "--company", company, "--role", role, "--job-description", jobDescription, "--json"],
-    { cwd: repoRoot, timeout: 120_000, maxBuffer: 10 * 1024 * 1024 }
-  );
-
-  const lastLine = stdout.trim().split("\n").pop();
-  if (!lastLine) throw new Error("Tailoring CLI produced no output.");
-  const result = JSON.parse(lastLine) as TailorCliResult;
-
+  const result = await runTailorCli(company, role, jobDescription);
   const companyRecord = listCompanies().find((c) => c.name.toLowerCase() === company.toLowerCase());
 
   upsertApplication({
@@ -64,6 +67,21 @@ export async function createDraftAction(formData: FormData) {
 
   revalidatePath("/");
   redirect("/");
+}
+
+/** Generates a draft for a row the sourcing pipeline already found — reuses its cached jobDescription. */
+export async function generateDraftFromSourcedAction(formData: FormData) {
+  const id = Number(formData.get("id"));
+  if (!id) throw new Error("Missing id.");
+
+  const application = getApplication(id);
+  if (!application) throw new Error(`No application with id ${id}.`);
+  if (!application.jobDescription) throw new Error(`Application ${id} has no cached job description to tailor from.`);
+
+  const result = await runTailorCli(application.company, application.role, application.jobDescription);
+  attachDraft(id, result.resumePath, result.coverLetterPath);
+
+  revalidatePath("/");
 }
 
 export async function updateStatusAction(formData: FormData) {

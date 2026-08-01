@@ -1,7 +1,7 @@
 import { listApplications } from "@/lib/db";
-import { updateStatusAction } from "./actions";
+import { updateStatusAction, generateDraftFromSourcedAction } from "./actions";
 
-const STATUSES = ["drafted", "submitted", "interviewing", "rejected", "ghosted", "offer"];
+const STATUSES = ["sourced", "drafted", "submitted", "interviewing", "rejected", "ghosted", "offer"];
 
 function fileHref(absolutePath: string | null): string | null {
   if (!absolutePath) return null;
@@ -13,6 +13,8 @@ function fileHref(absolutePath: string | null): string | null {
 
 export default function DashboardPage() {
   const applications = listApplications();
+  const sourced = applications.filter((a) => a.status === "sourced").sort((a, b) => (b.fitScore ?? 0) - (a.fitScore ?? 0));
+  const tracked = applications.filter((a) => a.status !== "sourced");
 
   return (
     <>
@@ -23,7 +25,57 @@ export default function DashboardPage() {
         mark it submitted.
       </p>
 
-      {applications.length === 0 ? (
+      {sourced.length > 0 && (
+        <>
+          <h2 style={{ fontSize: "1.1rem", marginTop: 32 }}>Sourced — needs a decision ({sourced.length})</h2>
+          <p className="subhead" style={{ marginBottom: 12 }}>
+            Found automatically from Greenhouse/Ashby boards (<code>npm run source</code>), ranked by fit score
+            against your profile. Generate a draft for the ones worth pursuing; the rest can just sit here or be
+            ignored.
+          </p>
+          <table>
+            <thead>
+              <tr>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Fit</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              {sourced.map((app) => (
+                <tr key={app.id}>
+                  <td>
+                    <strong>{app.company}</strong>
+                    <div style={{ fontSize: "0.78rem", color: "var(--muted)" }}>{app.source}</div>
+                  </td>
+                  <td>
+                    {app.role}
+                    {app.jobUrl && (
+                      <div>
+                        <a href={app.jobUrl} target="_blank" rel="noreferrer" style={{ fontSize: "0.78rem" }}>
+                          job posting ↗
+                        </a>
+                      </div>
+                    )}
+                  </td>
+                  <td>{app.fitScore ?? "—"}</td>
+                  <td>
+                    <form action={generateDraftFromSourcedAction}>
+                      <input type="hidden" name="id" value={app.id} />
+                      <button type="submit">Generate draft</button>
+                    </form>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </>
+      )}
+
+      <h2 style={{ fontSize: "1.1rem", marginTop: 32 }}>Tracked applications ({tracked.length})</h2>
+
+      {tracked.length === 0 ? (
         <div className="empty-state">No applications yet. Start one with "+ New draft" above.</div>
       ) : (
         <table>
@@ -37,7 +89,7 @@ export default function DashboardPage() {
             </tr>
           </thead>
           <tbody>
-            {applications.map((app) => {
+            {tracked.map((app) => {
               const resumeHref = fileHref(app.resumeVersion);
               const coverLetterHref = fileHref(app.coverLetterVersion);
               return (
